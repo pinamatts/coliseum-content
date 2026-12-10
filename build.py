@@ -1,5 +1,5 @@
 """Build the content hub: writes docs/posts.js from src/posts.py, then renders every graphic
-(feed 1080x1350 and story 1080x1920) with headless Chrome into site/g/.
+(feed 1080x1350 and story 1080x1920) with headless Chrome into docs/g/.
 
   python3 build.py            # data + all graphics
   python3 build.py 04 07      # data + only these posts
