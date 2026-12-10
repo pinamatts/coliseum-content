@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+:root{--navy:#0a1a3f;--deep:#050e26;--ink:#0b1430;--gold:#c9971c;--gold2:#e3b23c;--gold3:#f3d27a;--paper:#f6f3ea;--W:1080px;--H:1350px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+body{width:var(--W);height:var(--H);overflow:hidden;font-family:"Public Sans",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.story{--H:1920px}
+.c{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:var(--navy)}
+.d{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+.m{font-family:"Geist Mono",monospace;text-transform:uppercase;letter-spacing:.22em;font-weight:500}
+em{font-style:normal;color:var(--gold2)}
+.tbc{display:inline-block;border:3px dashed currentColor;border-radius:10px;padding:0 .25em;opacity:.85;font-size:.8em;line-height:1.1;vertical-align:.08em}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* frame */
+.top{position:absolute;left:72px;right:72px;top:64px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.brand{display:flex;align-items:center;gap:18px}
+.brand img{height:58px}
+.brand b{font-family:Archivo;font-stretch:80%;font-weight:800;font-size:30px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.brand span{display:block;font-family:"Geist Mono";font-size:15px;letter-spacing:.22em;opacity:.7;margin-top:6px}
+.chip{font-family:"Geist Mono";font-size:18px;letter-spacing:.2em;text-transform:uppercase;border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:12px 22px}
+.foot{position:absolute;left:72px;right:72px;bottom:60px;display:flex;justify-content:space-between;align-items:flex-end;z-index:5;font-family:"Geist Mono";font-size:19px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.light .brand img{filter:brightness(0) saturate(100%) invert(9%) sepia(37%) saturate(3500%) hue-rotate(213deg)}
+.light{color:var(--ink)}
+.light .chip{border-color:rgba(10,26,63,.35)}
+/* body zone */
+.z{position:absolute;left:72px;right:72px;z-index:4}
+.h{font-size:128px}
+.sub{font-size:36px;line-height:1.32;font-weight:500;max-width:860px;opacity:.92}
+.kick{display:inline-flex;align-items:center;gap:14px;font-family:"Geist Mono";font-size:21px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);margin-bottom:30px}
+.kick:before{content:"";width:46px;height:3px;background:currentColor}
+.light .kick{color:#9a6c0d}
+.light em{color:#a8780f}
+/* venue */
+.t-venue .wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,14,38,.75) 0%,rgba(5,14,38,0) 26%,rgba(5,14,38,.05) 42%,rgba(5,14,38,.86) 66%,var(--deep) 100%)}
+.t-venue .archive{filter:grayscale(1) contrast(1.1) sepia(.25)}
+.t-venue .z{bottom:150px}
+/* split */
+.t-split .ph{position:absolute;left:0;right:0;overflow:hidden}
+.t-split .ph img{width:100%;height:100%;object-fit:cover}
+.t-split .ph i{position:absolute;left:72px;top:150px;font-style:normal;font-family:Archivo;font-stretch:72%;font-weight:850;font-size:96px;line-height:1;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.t-split .a{top:0;height:44%}
+.t-split .b{top:44%;height:26%;border-top:8px solid var(--gold)}
+.t-split .b i{top:28px}
+.t-split .a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,14,38,.7),rgba(5,14,38,0) 40%)}
+.t-split .z{bottom:130px}
+.t-split .h{font-size:100px}
+.t-split .sub{font-size:28px}
+.story.t-split .a{height:40%}.story.t-split .b{top:40%;height:32%}
+/* poster */
+.t-poster{background:radial-gradient(120% 70% at 50% 0%,#17316e 0%,var(--navy) 45%,var(--deep) 100%)}
+.t-poster .roof{position:absolute;left:0;right:0;top:0;height:62%;object-fit:cover;opacity:.32;mix-blend-mode:luminosity;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.beam{position:absolute;top:-10%;width:520px;height:120%;transform-origin:50% 0;background:linear-gradient(180deg,rgba(243,210,122,.34),rgba(243,210,122,0) 70%);filter:blur(10px);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);mix-blend-mode:screen}
+.b1{left:-60px;transform:rotate(-18deg)}.b2{right:-60px;transform:rotate(18deg)}.b3{left:280px;transform:rotate(0);opacity:.6}
+.big12{position:absolute;right:-40px;bottom:120px;font-family:Archivo;font-stretch:62%;font-weight:900;font-size:980px;line-height:.75;color:transparent;-webkit-text-stroke:3px rgba(227,178,60,.28);letter-spacing:-.04em}
+.story .big12{bottom:330px}
+.ribbon{display:inline-block;background:var(--gold2);color:var(--deep);font-family:"Geist Mono";font-weight:600;font-size:26px;letter-spacing:.28em;text-transform:uppercase;padding:16px 26px 14px;border-radius:6px;margin-bottom:38px}
+.ribbon.hot{background:#fff}
+.t-poster .z{top:250px}
+.story.t-poster .z{top:420px}
+.name{font-size:232px;line-height:.8}
+.of{font-family:Archivo;font-stretch:72%;font-weight:800;font-size:64px;letter-spacing:.06em;color:var(--gold2);text-transform:uppercase;margin-top:26px}
+.live{font-family:"Geist Mono";font-size:26px;letter-spacing:.32em;text-transform:uppercase;margin-top:16px;opacity:.85}
+.when{position:absolute;left:72px;right:72px;bottom:170px;z-index:4;display:grid;grid-template-columns:auto 1fr;gap:0;border-top:2px solid rgba(255,255,255,.25);padding-top:34px;align-items:center}
+.story .when{bottom:300px}
+.date{display:flex;align-items:center;gap:22px;padding-right:38px;border-right:2px solid rgba(255,255,255,.25)}
+.date b{font-family:Archivo;font-stretch:72%;font-weight:900;font-size:150px;line-height:.8;color:var(--gold2)}
+.date span{font-family:"Geist Mono";font-size:24px;letter-spacing:.2em;line-height:1.5;text-transform:uppercase}
+.venueb{padding-left:38px}
+.venueb b{display:block;font-family:Archivo;font-stretch:80%;font-weight:800;font-size:46px;text-transform:uppercase;line-height:1}
+.venueb span{display:block;font-family:"Geist Mono";font-size:20px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-top:10px}
+.t-poster .foot{color:var(--gold3)}
+/* seatmap */
+.t-seatmap{background:radial-gradient(90% 60% at 50% 60%,#132a5e,var(--navy) 60%,var(--deep))}
+.t-seatmap svg{position:absolute;left:50%;transform:translateX(-50%);width:860px;top:560px}
+.story.t-seatmap svg{top:900px;width:1000px}
+.t-seatmap .z{top:170px}
+.t-seatmap .h{font-size:116px}
+.t-seatmap .sub{font-size:30px;margin-top:24px;max-width:900px}
+.legend{position:absolute;left:72px;right:72px;bottom:130px;display:flex;gap:34px;font-family:"Geist Mono";font-size:20px;letter-spacing:.16em;text-transform:uppercase;z-index:5}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:12px;vertical-align:-2px}
+/* booking */
+.t-booking{background:var(--paper)}
+.t-booking .ph{position:absolute;left:0;right:0;top:0;height:52%}
+.t-booking .ph img{width:100%;height:100%;object-fit:cover}
+.t-booking .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,14,38,.7),rgba(5,14,38,0) 35%)}
+.t-booking .panel{position:absolute;left:0;right:0;bottom:0;top:52%;background:var(--paper);color:var(--ink)}
+.t-booking .z{top:calc(52% + 64px)}
+.t-booking .h{font-size:104px;color:var(--navy)}
+.t-booking .h em{color:#a8780f}
+.t-booking .sub{font-size:30px;margin-top:22px;color:#2a3554}
+.months{display:flex;gap:14px;margin-top:34px}
+.months span{font-family:"Geist Mono";font-size:20px;letter-spacing:.18em;text-transform:uppercase;padding:14px 22px;border-radius:999px;border:2px solid var(--navy);color:var(--navy)}
+.months span.on{background:var(--navy);color:#fff}
+.t-booking .foot{color:var(--navy)}
+.t-booking .cta{position:absolute;right:72px;top:calc(52% - 46px);z-index:6;background:var(--gold2);color:var(--deep);font-family:"Geist Mono";font-weight:600;font-size:22px;letter-spacing:.2em;text-transform:uppercase;padding:26px 34px;border-radius:999px;box-shadow:0 20px 50px rgba(5,14,38,.35)}
+/* gift + ticket */
+.t-gift{background:radial-gradient(90% 60% at 80% 10%,#1b3a80,var(--navy) 55%,var(--deep))}
+.t-gift .z{top:190px}
+.t-gift .h{font-size:120px}
+.t-gift .sub{font-size:32px;margin-top:26px}
+.ticket{position:absolute;left:72px;right:72px;bottom:150px;height:400px;display:grid;grid-template-columns:1fr 260px;transform:rotate(-3deg);filter:drop-shadow(0 40px 60px rgba(0,0,0,.45));z-index:4}
+.story .ticket{bottom:330px}
+.tk{background:var(--gold2);color:var(--deep);border-radius:26px 0 0 26px;padding:40px 44px;position:relative;-webkit-mask:radial-gradient(circle 26px at 100% 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 26px at 100% 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.tk .m{font-size:18px;letter-spacing:.24em;opacity:.75}
+.tk b{display:block;font-family:Archivo;font-stretch:72%;font-weight:900;font-size:92px;line-height:.86;text-transform:uppercase;margin-top:14px}
+.tk .row{display:flex;gap:34px;margin-top:30px}
+.tk .row div{font-family:"Geist Mono";font-size:16px;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.tk .row strong{display:block;font-family:Archivo;font-stretch:80%;font-weight:800;font-size:42px;opacity:1;letter-spacing:0;color:var(--deep);margin-top:6px}
+.stub{background:#fff;color:var(--deep);border-radius:0 26px 26px 0;border-left:4px dashed rgba(5,14,38,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;-webkit-mask:radial-gradient(circle 26px at 0 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 26px at 0 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
+.stub .qr{width:150px;height:150px;background:conic-gradient(var(--deep) 25%,#fff 0 50%,var(--deep) 0 75%,#fff 0) 0 0/30px 30px;border:10px solid var(--deep);border-radius:8px}
+.stub span{font-family:"Geist Mono";font-size:17px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+/* song */
+.t-song{background:radial-gradient(80% 60% at 50% 40%,#16306a,var(--navy) 55%,var(--deep))}
+.vinyl{position:absolute;left:50%;top:170px;width:760px;height:760px;margin-left:-380px;border-radius:50%;background:repeating-radial-gradient(circle,#0b0f1c 0 3px,#151b2e 3px 5px);box-shadow:0 50px 90px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.06)}
+.story .vinyl{top:330px}
+.vinyl:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,transparent 0 20%,rgba(255,255,255,.13) 25%,transparent 32% 70%,rgba(255,255,255,.08) 76%,transparent 82%)}
+.vinyl .lab{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px;border-radius:50%;background:var(--gold2);color:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.vinyl .lab:after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--deep);left:50%;top:50%;margin:-13px}
+.vinyl .lab b{font-family:Archivo;font-stretch:72%;font-weight:900;font-size:72px;line-height:1;position:absolute;top:58px}
+.vinyl .lab span{font-family:"Geist Mono";font-size:15px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;position:absolute;bottom:62px}
+.t-song .z{bottom:160px}
+.t-song .h{font-size:100px}
+.t-song .sub{font-size:28px;margin-top:20px;opacity:.8}
+/* info */
+.t-info{background:var(--paper);color:var(--ink)}
+.t-info .z{top:190px}
+.t-info .h{font-size:120px;color:var(--navy)}
+.rows{margin-top:70px;border-top:3px solid var(--navy)}
+.rows div{display:grid;grid-template-columns:230px 1fr;gap:30px;padding:48px 0;border-bottom:2px solid rgba(10,26,63,.18);align-items:center}
+.rows b{font-family:Archivo;font-stretch:72%;font-weight:900;font-size:76px;color:#a8780f;text-transform:uppercase;line-height:.9}
+.rows span{font-size:36px;line-height:1.3;font-weight:500;color:#1b2747}
+.story .rows div{padding:52px 0}
+.t-info .foot{color:var(--navy)}
+/* greeting */
+.t-greeting{background:radial-gradient(80% 70% at 50% 35%,#1a3a82,var(--navy) 50%,var(--deep))}
+.parol{position:absolute;left:50%;top:150px;width:620px;margin-left:-310px}
+.story .parol{top:300px}
+.t-greeting .z{bottom:170px;text-align:center}
+.t-greeting .h{font-size:170px}
+.t-greeting .sub{margin:28px auto 0;font-size:32px}
+.dot{position:absolute;border-radius:50%;background:var(--gold3);box-shadow:0 0 18px 4px rgba(243,210,122,.6)}
+/* artist */
+.t-artist{background:linear-gradient(180deg,var(--navy),var(--deep))}
+.t-artist .big{position:absolute;left:52px;top:130px;font-family:Archivo;font-stretch:62%;font-weight:900;font-size:720px;line-height:.78;color:var(--gold2);letter-spacing:-.04em}
+.t-artist .unit{position:absolute;left:560px;top:200px;font-family:Archivo;font-stretch:72%;font-weight:850;font-size:120px;text-transform:uppercase;line-height:.85}
+.t-artist .unit small{display:block;font-family:"Geist Mono";font-weight:500;font-size:22px;letter-spacing:.22em;opacity:.7;margin-top:24px;line-height:1.4}
+.t-artist .z{top:720px}
+.story.t-artist .z{top:900px}
+.t-artist .h{font-size:96px}
+.facts{margin-top:44px}
+.facts div{display:grid;grid-template-columns:150px 1fr;padding:20px 0;border-top:2px solid rgba(255,255,255,.18);align-items:baseline}
+.facts b{font-family:"Geist Mono";font-weight:600;font-size:26px;color:var(--gold2);letter-spacing:.1em}
+.facts span{font-size:30px;font-weight:500}
+/* poll */
+.t-poll{background:var(--gold2);color:var(--deep)}
+.t-poll .z{top:200px}
+.t-poll .h{font-size:126px}
+.t-poll em{color:#fff}
+.opts{margin-top:60px;display:grid;gap:20px}
+.opts div{display:flex;align-items:center;gap:26px;background:var(--deep);color:#fff;border-radius:22px;padding:30px 34px;font-size:36px;font-weight:600}
+.opts b{font-family:"Geist Mono";font-size:24px;width:58px;height:58px;border-radius:50%;background:var(--gold2);color:var(--deep);display:grid;place-items:center;flex:none}
+.story .opts{gap:28px}.story .opts div{padding:44px 34px}
+.t-poll .foot{color:var(--deep);opacity:.75}
+.t-poll .brand img{filter:brightness(0)}
+.t-poll .chip{border-color:rgba(5,14,38,.4)}
+/* statement */
+.t-statement{background:var(--deep)}
+.t-statement .bg{opacity:.38;filter:saturate(.6)}
+.t-statement .wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,14,38,.6),rgba(5,14,38,.35) 40%,rgba(5,14,38,.95))}
+.t-statement .z{bottom:170px}
+.t-statement .h{font-size:150px}
+.t-statement .sub{margin-top:30px}
+.t-statement .bar{position:absolute;left:72px;top:200px;width:12px;height:240px;background:var(--gold2);z-index:4}
+/* countdown */
+.t-countdown{background:radial-gradient(90% 60% at 50% 45%,#142c63,var(--navy) 55%,var(--deep))}
+.t-countdown svg.seats{position:absolute;left:50%;top:50%;width:1500px;transform:translate(-50%,-52%);opacity:.22}
+.n{position:absolute;left:0;right:0;top:200px;text-align:center;font-family:Archivo;font-stretch:62%;font-weight:900;font-size:840px;line-height:.78;color:var(--gold2);letter-spacing:-.04em;z-index:4;text-shadow:0 30px 80px rgba(0,0,0,.4)}
+.n.two{font-size:760px}
+.story .n{top:360px}
+.unitw{position:absolute;left:0;right:0;top:860px;text-align:center;font-family:Archivo;font-stretch:72%;font-weight:850;font-size:120px;text-transform:uppercase;line-height:1;z-index:4}
+.story .unitw{top:1020px}
+.t-countdown .z{bottom:170px;text-align:center}
+.t-countdown .to{font-family:"Geist Mono";font-size:24px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold3)}
+.t-countdown .sub{margin:20px auto 0;font-size:32px}
+/* reel cover */
+.t-reel .wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,14,38,.55),rgba(5,14,38,.1) 35%,rgba(5,14,38,.9) 75%,var(--deep))}
+.t-reel .z{bottom:300px}
+.t-reel .h{font-size:120px}
+.play{width:150px;height:150px;border-radius:50%;background:var(--gold2);display:grid;place-items:center;margin-bottom:46px}
+.play:after{content:"";border-left:46px solid var(--deep);border-top:28px solid transparent;border-bottom:28px solid transparent;margin-left:12px}
+</style>
+</head>
+<body>
+<div class="c" id="c"></div>
+<script src="posts.js"></script>
+<script src="assets/seatplan.js"></script>
+<script>
+const q=new URLSearchParams(location.search), id=q.get('id')||'04', fmt=q.get('f')||'feed';
+const all=[...DATA.posts,...DATA.reels.map(r=>({...r,t:'reel',g:{h:r.title,img:r.img}}))];
+const p=all.find(x=>x.id===id)||all[0], g=p.g, c=document.getElementById('c');
+document.body.classList.toggle('story',fmt==='story');
+const T=s=>(s||'').replace(/\[([^\]]+)\]/g,'<span class="tbc">$1</span>');
+const A=n=>`assets/${n}.webp`;
+const LOGO='assets/ccc-mark-white.png';
+const PH={back:'The arena is back',announce:'Announcement',gift:'Christmas',build:'Jason Scheff · Feb 12',count:'Countdown',after:'Thank you'};
+const light=['booking','info'].includes(p.t);
+c.className='c t-'+p.t+(light?' light':'');
+document.body.className+=' t-'+p.t;
+const TOP=(chip)=>`<div class="top"><div class="brand"><img src="${LOGO}" alt=""><div><b>Cebu Coliseum</b><span>SINCE 1962</span></div></div>${chip?`<div class="chip">${chip}</div>`:''}</div>`;
+const foot=(l,r)=>`<div class="foot"><span>${l||'128 Sanciangko St · Cebu City'}</span><span>${r||''}</span></div>`;
+const SHOW='Jason Scheff · Fri 12 Feb';
+
+function seatSVG(opt={}){
+  const P=window.CCC_PLAN; if(!P) return '';
+  let s='';
+  for(const [gk,G] of Object.entries(P.groups)) for(const [row,seats] of Object.entries(G.rows)){
+    const up='IJKLMN'.includes(row);
+    const col=opt.mono?'#e3b23c':(up?'#8fa6d8':'#e3b23c');
+    for(const [x,y] of seats) s+=`<circle cx="${x}" cy="${y}" r="3.1" fill="${col}"/>`;
+  }
+  const stage=opt.stage===false?'':`<rect x="470" y="118" width="164" height="44" rx="6" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.4)"/><text x="552" y="146" text-anchor="middle" fill="#fff" font-family="Geist Mono" font-size="15" letter-spacing="4">STAGE</text>`;
+  return `<svg class="${opt.cls||''}" viewBox="86 88 928 646" xmlns="http://www.w3.org/2000/svg">${stage}${s}</svg>`;
+}
+
+const R={
+venue:()=>`<img class="bg ${g.tone==='archive'?'archive':''}" src="${A(g.img)}"><div class="wash"></div><div class="grain"></div>${TOP(PH[p.phase])}
+ <div class="z"><div class="kick">${g.kicker}</div><div class="d h">${g.h}</div><p class="sub" style="margin-top:30px">${T(g.sub)}</p></div>${foot()}`,
+split:()=>`<div class="ph a"><img src="${A(g.a)}"><i>${g.la}</i></div><div class="ph b"><img src="${A(g.b)}"><i>${g.lb}</i></div>${TOP('Before / After')}
+ <div class="z"><div class="d h">${g.h}</div><p class="sub" style="margin-top:22px">${g.sub}</p></div>${foot('Swipe for the renewal','1 / 5 →')}`,
+poster:()=>`<img class="roof" src="${A('arena-live')}"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="big12">12</div><div class="grain"></div>${TOP()}
+ <div class="z"><div class="ribbon ${g.hot?'hot':''}">${g.ribbon}</div><div class="d name">Jason<br>Scheff</div><div class="of">The voice of Chicago</div><div class="live">${g.line} · Valentine's weekend</div></div>
+ <div class="when"><div class="date"><b>12</b><span>Fri<br>Feb<br>2027</span></div><div class="venueb"><b>Cebu Coliseum</b><span>128 Sanciangko St · Cebu City</span></div></div>${foot(T(g.foot),'')}`,
+seatmap:()=>`<div class="grain"></div>${TOP(SHOW)}<div class="z"><div class="d h">${g.h}</div><p class="sub">${g.sub}</p></div>${seatSVG()}
+ <div class="legend"><span><i style="background:#e3b23c"></i>Lower Box · A–H</span><span><i style="background:#8fa6d8"></i>Upper Box · I–N</span></div>${foot('2,726 numbered box seats','')}`,
+booking:()=>`<div class="ph"><img src="${A(g.img)}"></div><div class="panel"></div>${TOP('Book the arena')}<div class="cta">Check a date →</div>
+ <div class="z"><div class="d h">${g.h}</div><p class="sub">${g.sub}</p><div class="months"><span class="on">Mar</span><span class="on">Apr</span><span class="on">May</span><span>Jun</span></div></div>${foot('Reply within one working day','')}`,
+gift:()=>`<div class="grain"></div>${TOP('Christmas gift')}<div class="z"><div class="d h">${g.h}</div><p class="sub">${g.sub}</p></div>
+ <div class="ticket"><div class="tk"><div class="m">Admit ${g.stub?'two':'two'} · Cebu Coliseum</div><b>Jason Scheff<br><span style="color:#fff">of Chicago</span></b>
+ <div class="row"><div>Date<strong>Fri 12 Feb</strong></div><div>Group<strong>5</strong></div><div>Row<strong>A</strong></div><div>Seats<strong>19–20</strong></div></div></div>
+ <div class="stub"><div class="qr"></div><span>On your phone</span></div></div>${foot('','')}`,
+song:()=>`<div class="grain"></div>${TOP(SHOW)}<div class="vinyl"><div class="lab"><b>${g.year}</b><span>Chicago</span></div></div>
+ <div class="z"><div class="kick">Now playing</div><div class="d h">${g.song}</div><p class="sub">${g.note}</p></div>${foot('Live in Cebu · 12 Feb','')}`,
+info:()=>`${TOP(SHOW)}<div class="z"><div class="d h">${g.h}</div><div class="rows">${g.rows.map(r=>`<div><b>${T(r[0])}</b><span>${T(r[1])}</span></div>`).join('')}</div></div>${foot()}`,
+greeting:()=>{let dots='';for(let i=0;i<46;i++){const x=(i*233)%1080,y=(i*397)%(fmt==='story'?1920:1350),r=2+(i%4);dots+=`<span class="dot" style="left:${x}px;top:${y}px;width:${r}px;height:${r}px;opacity:${.35+(i%5)/8}"></span>`}
+ return `${dots}<svg class="parol" viewBox="-110 -110 220 220"><defs><radialGradient id="gl"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#e3b23c"/><stop offset="1" stop-color="#c9971c"/></radialGradient></defs>
+ ${Array.from({length:10},(_,i)=>`<line x1="0" y1="0" x2="${Math.cos(i*Math.PI/5)*108}" y2="${Math.sin(i*Math.PI/5)*108}" stroke="#f3d27a" stroke-opacity=".35" stroke-width="1.2"/>`).join('')}
+ <polygon points="${Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?32:78;return (Math.cos(a)*r).toFixed(1)+','+(Math.sin(a)*r).toFixed(1)}).join(' ')}" fill="url(#gl)"/>
+ <circle r="16" fill="#0a1a3f"/><circle r="10" fill="#f3d27a"/>
+ <path d="M-40 70 q-10 30 -4 46 M0 78 q0 26 0 34 M40 70 q10 30 4 46" stroke="#e3b23c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+ ${TOP()}<div class="z"><div class="d h">${g.h}</div><p class="sub">${g.sub}</p></div>`},
+artist:()=>`<div class="grain"></div>${TOP(SHOW)}<div class="big">${g.big}</div><div class="unit">${g.unit}<small>Lead vocals<br>&amp; bass</small></div>
+ <div class="z"><div class="d h">${g.h}</div><div class="facts">${g.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div></div>${foot()}`,
+poll:()=>`${TOP('Comment below')}<div class="z"><div class="d h">${g.h}</div><div class="opts">${g.opts.map((o,i)=>`<div><b>${'ABCD'[i]}</b>${o}</div>`).join('')}</div></div>${foot(SHOW,'')}`,
+statement:()=>`<img class="bg" src="${A(g.img||'arena-empty')}"><div class="wash"></div><div class="grain"></div><div class="bar"></div>${TOP(PH[p.phase])}
+ <div class="z"><div class="kick">${g.kicker}</div><div class="d h">${g.h}</div><p class="sub">${T(g.sub)}</p></div>${foot()}`,
+countdown:()=>`${seatSVG({cls:'seats',mono:true,stage:false})}<div class="grain"></div>${TOP('Countdown')}<div class="n ${g.n.length>1?'two':''}">${g.n}</div><div class="unitw">${g.unit} to go</div>
+ <div class="z"><div class="to">Jason Scheff of Chicago · Fri 12 Feb</div>${g.note?`<p class="sub">${g.note}</p>`:''}</div>${foot('Cebu Coliseum','')}`,
+reel:()=>`<img class="bg" src="${A(g.img)}"><div class="wash"></div><div class="grain"></div>${TOP('Reel')}<div class="z"><div class="play"></div><div class="d h">${g.h}</div></div>${foot()}`,
+};
+const IMG={statement:{15:'arena-live',20:'floor-chairs',23:'court-stage',28:'arena-live',37:'grads-stands'}};
+if(p.t==='statement'&&!g.img) g.img=IMG.statement[+p.id]||'arena-empty';
+c.innerHTML=(R[p.t]||R.statement)();
+document.fonts.ready.then(()=>{document.title='ready'});
+</script>
+</body>
+</html>

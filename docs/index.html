@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cebu Coliseum · Content hub</title>
+<link rel="icon" href="assets/ccc-mark-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Public+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050e26;--panel:#0b1a3d;--panel2:#10224d;--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--tx:#eef1f8;--mut:#9aa6c4;--gold:#e3b23c;--gold-d:#c9971c;--amber:#f5b94a;--ok:#57c08a;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:130px}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 "Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+button,select{font:inherit;color:inherit}
+.d{font-family:Archivo,sans-serif;font-stretch:74%;font-weight:850;text-transform:uppercase;line-height:.92;letter-spacing:-.005em}
+.m{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(5,14,38,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;height:68px}
+.hd img{height:34px}
+.hd .t b{display:block;font-family:Archivo;font-stretch:80%;font-weight:800;font-size:19px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.hd .t span{color:var(--mut)}
+.hd .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-family:"Geist Mono";font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pill b{color:var(--gold);font-weight:600}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
+nav button{background:none;border:0;padding:9px 16px;border-radius:999px;cursor:pointer;font-family:"Geist Mono";font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+nav button:hover{color:var(--tx);background:var(--panel)}
+nav button.on{background:var(--gold);color:var(--bg);font-weight:600}
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;padding:44px 0 34px;align-items:end}
+.hero h1{font-size:clamp(48px,6.2vw,92px)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--mut);font-size:18px;max-width:620px;margin-top:18px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.kpi b{display:block;font-family:Archivo;font-stretch:70%;font-weight:900;font-size:52px;line-height:.95;color:var(--gold)}
+.kpi span{color:var(--mut);font-size:14px}
+.next{grid-column:1/-1;display:flex;gap:16px;align-items:center;background:linear-gradient(90deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:var(--r);padding:14px;cursor:pointer}
+.next img{width:74px;border-radius:8px}
+.next .m{color:var(--gold)}
+.next b{display:block;font-size:17px;margin-top:3px}
+section.v{display:none;padding:8px 0 80px}
+section.v.on{display:block}
+h2.s{font-size:44px;margin:24px 0 8px}
+.lead{color:var(--mut);max-width:760px;margin-bottom:26px}
+/* phase bar */
+.pbar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:4px 0 30px}
+.pbar div{border-top:4px solid var(--line2);padding-top:10px;cursor:pointer}
+.pbar div.cur{border-color:var(--gold)}
+.pbar b{display:block;font-size:14px}
+.pbar span{color:var(--mut);font-family:"Geist Mono";font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+/* calendar */
+.month{margin-bottom:40px}
+.month h3{font-size:34px;margin-bottom:14px}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{font-family:"Geist Mono";font-size:11px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;padding:0 4px 4px}
+.day{min-height:148px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:6px}
+.day.out{opacity:.25;background:none}
+.day.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.day.show{background:linear-gradient(160deg,#5a4310,var(--panel))}
+.day .n{font-family:"Geist Mono";font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
+.day .n i{font-style:normal;color:var(--gold)}
+.it{display:flex;gap:7px;align-items:center;background:var(--panel2);border-radius:7px;padding:4px;cursor:pointer;border:1px solid transparent;text-align:left;width:100%}
+.it:hover{border-color:var(--gold)}
+.it img{width:38px;height:48px;object-fit:cover;border-radius:4px;flex:none}
+.it small{font-size:11.5px;line-height:1.25;display:block;color:var(--tx)}
+.it small i{display:block;font-style:normal;font-family:"Geist Mono";font-size:10px;letter-spacing:.08em;color:var(--mut)}
+.it.reel img{object-position:50% 40%}
+.dotw{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block;margin-left:4px}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chipb{border:1px solid var(--line2);background:none;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px;color:var(--mut)}
+.chipb.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.chipb.warn.on{background:var(--amber);border-color:var(--amber)}
+/* post cards */
+.plist{display:grid;gap:18px}
+.pc{display:grid;grid-template-columns:300px 1fr;gap:26px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pc .gfx{position:relative}
+.pc .gfx img{width:100%;border-radius:10px;display:block;cursor:zoom-in;background:#000}
+.tog{display:flex;gap:4px;margin-top:8px}
+.tog button{flex:1;border:1px solid var(--line2);background:none;border-radius:8px;padding:6px;cursor:pointer;font-family:"Geist Mono";font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.tog button.on{background:var(--panel2);color:var(--tx);border-color:var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tag{font-family:"Geist Mono";font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--panel2);color:var(--mut)}
+.tag.g{background:rgba(227,178,60,.14);color:var(--gold)}
+.pc h4{font-size:30px;margin-bottom:12px}
+.cap{white-space:pre-wrap;background:#06112b;border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.6;max-height:300px;overflow:auto}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--panel2);border-radius:10px;padding:9px 14px;cursor:pointer;font-size:14px;font-weight:600;text-decoration:none;color:var(--tx)}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.btn.done{background:var(--ok);border-color:var(--ok);color:#03210f}
+select.st{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600}
+select.st[data-v=approved]{border-color:var(--gold);color:var(--gold)}
+select.st[data-v=scheduled]{border-color:#8fa6d8;color:#b8c8ee}
+select.st[data-v=posted]{border-color:var(--ok);color:var(--ok)}
+.needs{margin-top:12px;border-left:3px solid var(--amber);background:rgba(245,185,74,.08);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px}
+.needs b{color:var(--amber);font-family:"Geist Mono";font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:4px}
+.needs li{margin-left:18px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.gal figure{cursor:zoom-in}
+.gal img{width:100%;border-radius:8px;display:block}
+.gal figcaption{font-family:"Geist Mono";font-size:11px;letter-spacing:.08em;color:var(--mut);margin-top:6px}
+/* reels */
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:130px 1fr}
+.rc img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.rc div{padding:16px}
+.rc b{display:block;font-size:17px;margin:6px 0 8px;line-height:1.3}
+.rc p{color:var(--mut);font-size:14px}
+table.t{width:100%;border-collapse:collapse;margin-top:10px}
+table.t td,table.t th{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-family:"Geist Mono";font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:500}
+/* plan / playbook */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .m{color:var(--gold)}
+.card h5{font-size:24px;margin:8px 0 8px}
+.card p{color:var(--mut);font-size:15px}
+.card big{font-family:Archivo;font-stretch:70%;font-weight:900;font-size:46px;color:var(--gold);line-height:1}
+.pb{display:grid;grid-template-columns:260px 1fr;gap:30px;border-top:1px solid var(--line);padding:30px 0}
+.pb h3{font-size:30px}
+.pb h3 small{display:block;font-family:"Geist Mono";font-size:12px;letter-spacing:.16em;color:var(--gold);margin-bottom:10px;font-stretch:100%}
+.pb ul{margin-left:20px;color:#d3d9e8}
+.pb li{margin-bottom:10px}
+.pb li b{color:var(--tx)}
+.src{font-size:13px;color:var(--mut);margin-top:10px}
+.src a{color:var(--mut)}
+.callout{background:linear-gradient(120deg,rgba(227,178,60,.16),rgba(227,178,60,.04));border:1px solid rgba(227,178,60,.4);border-radius:16px;padding:20px 22px;margin:0 0 26px}
+.callout b{color:var(--gold)}
+/* modal */
+dialog{border:0;background:transparent;max-width:min(1100px,94vw);margin:auto;color:var(--tx)}
+dialog::backdrop{background:rgba(2,6,18,.86);backdrop-filter:blur(4px)}
+.mb{display:grid;grid-template-columns:auto 1fr;gap:24px;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:20px;max-height:90vh;overflow:auto}
+.mb img{max-height:80vh;max-width:min(520px,80vw);border-radius:10px;display:block}
+.x{position:fixed;top:18px;right:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);cursor:pointer;font-size:22px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--gold);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;transition:.25s;z-index:99}
+.toast.on{transform:translateX(-50%)}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);font-size:14px}
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .pc{grid-template-columns:minmax(0,1fr);padding:14px}
+ .pc .gfx{max-width:340px;width:100%}
+ .cap{max-height:240px}
+ .pb{grid-template-columns:1fr;gap:10px}
+ .mb{grid-template-columns:1fr}
+ .grid7{grid-template-columns:1fr}
+ .dow,.day.out{display:none}
+ .day{min-height:0}
+ .day:not(:has(.it)){display:none}
+ .hd .pill{display:none}
+ .hd .t span{display:none}
+ .hd .t b{font-size:16px}
+ .hd{height:56px}
+ .pbar{grid-auto-flow:row;grid-template-columns:1fr 1fr;row-gap:14px}
+ .kpi b{font-size:40px}
+ .hero{padding-top:28px}
+ .wrap{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="hd"><img src="assets/ccc-mark-white.png" alt="Cebu Coliseum"><div class="t"><b>Cebu Coliseum · Content hub</b><span class="m">Jason Scheff campaign · Dec 2026 – Feb 2027</span></div><div class="sp"></div>
+  <span class="pill" id="cd"></span><span class="pill">Draft for approval</span></div>
+ <nav id="nav"></nav>
+</div></header>
+
+<main class="wrap">
+ <section class="v on" id="v-home">
+  <div class="hero">
+   <div><div class="m" style="color:var(--gold)">TechSocials × Cebu Coliseum</div>
+    <h1 class="d" style="margin-top:14px">Sell out <em>Valentine's</em> night. Fill the arena all year.</h1>
+    <p>Every post, caption, graphic and reel brief for the Jason Scheff concert and the Coliseum's own page, from 12 December to the morning after the show. Captions copy in one tap; graphics come in feed and story sizes.</p></div>
+   <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="pbar" id="pbar"></div>
+  <div id="cal"></div>
+ </section>
+
+ <section class="v" id="v-posts">
+  <h2 class="s d">All posts</h2><p class="lead">Each post: the graphic, the caption ready to paste, the link, and anything to confirm first. Mark a post approved, scheduled or posted; the status saves on this device.</p>
+  <div class="filters" id="filters"></div>
+  <div class="plist" id="plist"></div>
+ </section>
+
+ <section class="v" id="v-graphics">
+  <h2 class="s d">Graphics</h2><p class="lead">Feed graphics are 1080×1350 (4:5, the tallest Facebook and Instagram show in the feed). Every post also has a 1080×1920 story version. <a href="coliseum-graphics.zip" download>Download everything (zip)</a>.</p>
+  <div class="filters" id="gfilt"></div>
+  <div class="gal" id="gal"></div>
+ </section>
+
+ <section class="v" id="v-reels">
+  <h2 class="s d">Reels &amp; stories</h2><p class="lead">Six reels to film, each with a ready cover. Shot on a phone, natural sound, no music bed unless the producer clears the rights.</p>
+  <div class="reels" id="reels"></div>
+  <h2 class="s d" style="margin-top:50px">Stories rhythm</h2>
+  <table class="t" id="stories"></table>
+ </section>
+
+ <section class="v" id="v-plan">
+  <h2 class="s d">The plan</h2><p class="lead">Five phases built backward from the show date, getting louder as the night gets closer. Four content themes keep the page from being only ads.</p>
+  <div class="cards" id="phases"></div>
+  <h2 class="s d" style="margin-top:50px">Content themes</h2>
+  <div class="cards" id="pillars"></div>
+  <h2 class="s d" style="margin-top:50px">Posting rhythm</h2>
+  <table class="t">
+   <tr><th>When</th><th>What</th><th>Why</th></tr>
+   <tr><td>7:00 PM</td><td>Main posts</td><td>After work and dinner, the hour most Cebuanos scroll Facebook. Fixed slot so followers expect it.</td></tr>
+   <tr><td>12:00 NN</td><td>Lunch-break posts, on-sale moment</td><td>Office crowd on their phones; gives the evening post room.</td></tr>
+   <tr><td>8:00 PM</td><td>Reels</td><td>An hour after the main post so the two don't compete.</td></tr>
+   <tr><td>15th &amp; 30th</td><td>Payday pushes</td><td>Most Filipino workers are paid twice a month; ticket buying follows payday.</td></tr>
+   <tr><td>Daily</td><td>Reply to every comment and Messenger question within the hour, 9 AM – 9 PM</td><td>Comments and replies push posts to more people, and every unanswered "how much?" is a lost sale.</td></tr>
+  </table>
+ </section>
+
+ <section class="v" id="v-playbook">
+  <h2 class="s d">How concerts are marketed</h2><p class="lead">What promoters do to sell out a show, and how it applies to a 40-to-65-year-old Chicago crowd in Cebu.</p>
+  <div class="callout"><b>Big find:</b> Jason Scheff also plays Manila's Smart Araneta Coliseum on Wednesday 10 February 2027, two days before Cebu, promoted by Ovation Productions with tickets on TicketNet since 27 November. So this is a tour stop. Ask the Coliseum who produces Cebu: if it's Ovation, tickets may already be promised to TicketNet, and the official artist photos and clips come from them. Our hook writes itself: <b>no need to fly to Manila.</b> <span class="src">Source: <a href="https://www.bandwagon.asia/articles/former-chicago-singer-jason-scheff-brings-the-band-s-hits-to-manila-in" target="_blank" rel="noopener">Bandwagon</a></span></div>
+  <div id="pbook"></div>
+ </section>
+
+ <section class="v" id="v-confirm">
+  <h2 class="s d">To confirm with the Coliseum</h2><p class="lead">Nothing with a dashed box or a [bracket] goes out until these are answered. Grouped by what each one unblocks.</p>
+  <div id="needs"></div>
+ </section>
+</main>
+<footer><div class="wrap">Prepared by TechSocials for Cebu Coliseum. Draft: prices, times and claims marked to confirm are placeholders. Statuses save on the device you mark them on.</div></footer>
+
+<dialog id="dlg"><button class="x" onclick="dlg.close()" aria-label="Close">×</button><div class="mb" id="mb"></div></dialog>
+<div class="toast" id="toast">Copied</div>
+
+<script src="posts.js"></script>
+<script>
+const D=window.DATA, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const PH=Object.fromEntries(D.phases.map(p=>[p.k,p])), PI=D.pillars;
+const SHOW=new Date('2027-02-12T20:00:00+08:00');
+const today=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'}));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=iso(today);
+const fmtD=s=>new Date(s+'T00:00:00').toLocaleDateString('en-PH',{weekday:'short',day:'numeric',month:'short'});
+const fmtT=t=>{const [h,m]=t.split(':');const H=+h;return (H%12||12)+(m!=='00'?':'+m:'')+(H<12?' AM':' PM')};
+const img=(id,f='feed')=>`g/${id}-${f}.jpg`, th=(id,f='feed')=>`t/${id}-${f}.webp`;
+const ALL=[...D.posts,...D.reels.map(r=>({...r,cap:r.brief,needs:[],t:'reel'}))].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+const ST_KEY='ccc-content-status';
+const st=JSON.parse(localStorage.getItem(ST_KEY)||'{}');
+const saveSt=()=>localStorage.setItem(ST_KEY,JSON.stringify(st));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const title=p=>p.title||(p.g&&(p.g.h||p.g.song||p.g.ribbon&&('Jason Scheff · '+p.g.ribbon)||p.g.n&&(p.g.n+' '+p.g.unit+' to go'))||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+
+/* nav */
+const VIEWS=[['home','Calendar'],['posts','Posts & captions'],['graphics','Graphics'],['reels','Reels & stories'],['plan','The plan'],['playbook','Marketing playbook'],['confirm','To confirm']];
+$('#nav').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}" class="${k==='home'?'on':''}">${l}</button>`).join('');
+const show=k=>{$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===k));$$('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+k));scrollTo({top:0});history.replaceState(null,'','#'+k)};
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
+
+/* header + kpis */
+const days=Math.ceil((SHOW-today)/864e5);
+$('#cd').innerHTML=days>0?`<b>${days}</b> days to the show`:'Show week';
+const needN=D.posts.filter(p=>p.needs.length).length;
+const nxt=ALL.find(p=>p.date>=TODAY)||ALL[0];
+$('#kpis').innerHTML=`<div class="kpi"><b>${D.posts.length}</b><span>feed posts with captions</span></div><div class="kpi"><b>${D.reels.length}</b><span>reels to film, covers ready</span></div>
+<div class="kpi"><b>${D.posts.length*2+D.reels.length}</b><span>graphics, feed + story</span></div><div class="kpi"><b>${needN}</b><span>posts waiting on a detail</span></div>
+<div class="next" onclick="openP('${nxt.id}')"><img src="${th(nxt.id,nxt.t==='reel'?'story':'feed')}" alt=""><div><span class="m">Next up · ${fmtD(nxt.date)} · ${fmtT(nxt.time)}</span><b>${esc(title(nxt))}</b></div></div>`;
+const curPh=(D.phases.find(p=>TODAY>=p.from&&TODAY<=p.to)||D.phases[0]).k;
+$('#pbar').innerHTML=D.phases.map(p=>`<div class="${p.k===curPh?'cur':''}" onclick="show('plan')"><b>${p.name}</b><span>${fmtD(p.from)} – ${fmtD(p.to)}</span></div>`).join('');
+
+/* calendar */
+const byDay={};ALL.forEach(p=>(byDay[p.date]=byDay[p.date]||[]).push(p));
+function month(y,m){
+ const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay());let h=`<div class="month"><h3 class="d">${first.toLocaleDateString('en-PH',{month:'long',year:'numeric'})}</h3><div class="grid7">`+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dow">${d}</div>`).join('');
+ for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=iso(d),out=d.getMonth()!==m;if(i>=35&&out&&d.getDay()===0)break;
+  const items=(byDay[k]||[]).map(p=>`<button class="it ${p.t==='reel'?'reel':''}" onclick="openP('${p.id}')"><img src="${th(p.id,p.t==='reel'?'story':'feed')}" alt="" loading="lazy"><small><i>${fmtT(p.time)} · ${p.fmt}${p.needs.length?'<span class="dotw" title="Needs a detail"></span>':''}</i>${esc(title(p)).slice(0,44)}</small></button>`).join('');
+  h+=`<div class="day ${out?'out':''} ${k===TODAY?'today':''} ${k==='2027-02-12'?'show':''}"><div class="n"><span>${fmtD(k)}</span>${k==='2027-02-12'?'<i>SHOW</i>':''}</div>${out?'':items}</div>`}
+ return h+'</div></div>'}
+$('#cal').innerHTML=month(2026,11)+month(2027,0)+month(2027,1);
+
+/* posts */
+const F={phase:'all',pillar:'all',need:false};
+function filters(){
+ $('#filters').innerHTML=[['all','All phases'],...D.phases.map(p=>[p.k,p.name])].map(([k,l])=>`<button class="chipb ${F.phase===k?'on':''}" data-f="phase" data-k="${k}">${l}</button>`).join('')+
+ '<span style="width:12px"></span>'+[['all','All themes'],...Object.entries(PI).map(([k,v])=>[k,v.name])].map(([k,l])=>`<button class="chipb ${F.pillar===k?'on':''}" data-f="pillar" data-k="${k}">${l}</button>`).join('')+
+ `<button class="chipb warn ${F.need?'on':''}" data-f="need">Needs a detail</button>`}
+$('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='need')F.need=!F.need;else F[b.dataset.f]=b.dataset.k;filters();posts()};
+const card=p=>`<article class="pc" id="p-${p.id}">
+ <div class="gfx"><img src="${img(p.id)}" alt="" loading="lazy" onclick="zoom(this.src)" data-id="${p.id}"><div class="tog"><button class="on" onclick="sw(this,'${p.id}','feed')">Feed 4:5</button><button onclick="sw(this,'${p.id}','story')">Story 9:16</button></div></div>
+ <div><div class="meta"><span class="tag g">#${p.id}</span><span class="tag">${fmtD(p.date)} · ${fmtT(p.time)}</span><span class="tag">${p.fmt}</span><span class="tag">${PH[p.phase].name}</span><span class="tag">${PI[p.pillar].name}</span></div>
+ <h4 class="d">${esc(title(p))}</h4>
+ <div class="cap" id="cap-${p.id}">${esc(p.cap)}</div>
+ <div class="acts"><button class="btn pri" onclick="cp('${p.id}',this)">Copy caption</button>
+  <a class="btn" href="${img(p.id)}" download="coliseum-${p.date}-${p.id}-feed.jpg">Feed image</a><a class="btn" href="${img(p.id,'story')}" download="coliseum-${p.date}-${p.id}-story.jpg">Story image</a>
+  ${p.cta?`<a class="btn" href="${p.cta}" target="_blank" rel="noopener">Open link</a>`:''}
+  <select class="st" data-id="${p.id}" data-v="${st[p.id]||'draft'}" aria-label="Status">${['draft','approved','scheduled','posted'].map(s=>`<option value="${s}" ${(st[p.id]||'draft')===s?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></div>
+ ${p.needs.length?`<div class="needs"><b>Confirm before posting</b><ul>${p.needs.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`:''}
+ </div></article>`;
+function posts(){const L=D.posts.filter(p=>(F.phase==='all'||p.phase===F.phase)&&(F.pillar==='all'||p.pillar===F.pillar)&&(!F.need||p.needs.length));
+ $('#plist').innerHTML=L.map(card).join('')||'<p class="lead">No posts match these filters.</p>'}
+filters();posts();
+document.addEventListener('change',e=>{if(e.target.matches('select.st')){st[e.target.dataset.id]=e.target.value;e.target.dataset.v=e.target.value;saveSt();toast('Marked '+e.target.value)}});
+window.cp=(id,b)=>{const p=D.posts.find(x=>x.id===id);navigator.clipboard.writeText(p.cap).then(()=>{toast('Caption copied');if(b){b.textContent='Copied ✓';b.classList.add('done');setTimeout(()=>{b.textContent='Copy caption';b.classList.remove('done')},1800)}})};
+window.sw=(b,id,f)=>{const g=b.closest('.gfx')||b.closest('.mb');g.querySelector('img').src=img(id,f);g.querySelectorAll('.tog button').forEach(x=>x.classList.toggle('on',x===b))};
+
+/* gallery */
+let GF='feed';
+const gal=()=>{$('#gfilt').innerHTML=[['feed','Feed 4:5'],['story','Story 9:16']].map(([k,l])=>`<button class="chipb ${GF===k?'on':''}" data-k="${k}">${l}</button>`).join('');
+ const L=GF==='feed'?D.posts:[...D.posts,...D.reels];
+ $('#gal').innerHTML=L.map(p=>`<figure><img src="${th(p.id,GF)}" loading="lazy" alt="" onclick="zoom('${img(p.id,GF)}')"><figcaption>#${p.id} · ${fmtD(p.date)}</figcaption></figure>`).join('')};
+$('#gfilt').onclick=e=>{const b=e.target.closest('button');if(b){GF=b.dataset.k;gal()}};gal();
+
+/* reels + stories */
+$('#reels').innerHTML=D.reels.map(r=>`<div class="rc"><img src="${th(r.id,'story')}" alt="" onclick="zoom('${img(r.id,'story')}')"><div><span class="m" style="color:var(--gold)">${r.id} · ${fmtD(r.date)} · ${fmtT(r.time)}</span><b>${esc(r.title)}</b><p>${esc(r.brief)}</p></div></div>`).join('');
+$('#stories').innerHTML='<tr><th>When</th><th>What to post</th></tr>'+D.stories.map(s=>`<tr><td style="white-space:nowrap">${s[0]}</td><td>${esc(s[1])}</td></tr>`).join('');
+
+/* plan */
+$('#phases').innerHTML=D.phases.map((p,i)=>{const n=D.posts.filter(x=>x.phase===p.k).length;return `<div class="card"><span class="m">Phase ${i+1} · ${fmtD(p.from)} – ${fmtD(p.to)}</span><h5 class="d">${p.name}</h5><p>${p.goal}</p><p style="margin-top:10px;color:var(--tx)"><b>${n}</b> posts</p></div>`}).join('');
+$('#pillars').innerHTML=Object.entries(PI).map(([k,v])=>`<div class="card"><big>${v.share}</big><h5 class="d">${v.name}</h5><p>${v.why}</p></div>`).join('');
+
+/* playbook */
+const PB=[
+ ['01','Build it backward from the night',['<b>Start from 12 February and work back.</b> Promoters say most shows undersell because promotion starts late and runs thin; the calendar opens two months out and gets busier every week.','<b>Cebu Valentine shows start selling in mid-December.</b> Ronan Keating\'s Valentine concert in Cebu opened ticket sales on 14 December 2024, the same window as ours.','<b>Get louder at the end.</b> One post every two or three days in January, then daily for the last ten days, plus stories.'],
+  [['Hive: concert promotion playbook','https://backstage.hive.co/backstage-articles/how-to-promote-a-concert-the-complete-playbook'],['ABS-CBN: Ronan Keating Cebu ticket details','https://abs-cbn.com/entertainment/showbiz/music/2024/12/14/here-are-the-ticket-details-for-ronan-keating-show-in-cebu-1118']]],
+ ['02','Make the on-sale its own event',['<b>Announce, then open tickets two or three days later</b> (posts 04 and 07). The gap builds a line of people waiting; the on-sale minute is when the most tickets sell.','<b>Every channel at the same minute:</b> the post, the story, Messenger replies, any email or Viber list, radio mentions, partner pages.','<b>Set a countdown sticker</b> on the story a week before the on-sale so followers get a reminder when tickets open.'],
+  [['Ticket Fairy: on-sale launch','https://twitchcon.ticketfairy.com/blog/from-teaser-to-sell-out-mastering-your-ticket-on-sale-launch-in-2026'],['Prism: promoting concerts on social','https://prism.fm/blog/venue-insights/a-quick-guide-for-how-to-promote-a-concert-on-social-media/']]],
+ ['03','Get the artist to post Cebu',['<b>The cheapest ticket sales come from the artist\'s own page.</b> His followers already said yes to him. Ask the producer to have Jason Scheff post a short "See you in Cebu" video and share our posts.','<b>Ask for the press kit now:</b> official photos, a 15 to 30 second tour clip, and the approved bio. The poster graphics are typographic until those arrive.','<b>Share his content back</b> on the Coliseum page; promoters say it works both ways.'],
+  [['TickPick: independent promoter guide','https://www.tickpick.com/blog/organizer/how-to-promote-a-concert']]],
+ ['04','Talk to the people who buy',['<b>The buyer is 40 to 65</b> and remembers "Will You Still Love Me?" on the radio. They are on Facebook and Messenger, not TikTok. Facebook carries this campaign; Instagram gets the same posts.','<b>Sell the night, not the artist bio.</b> A Valentine\'s date, a barkada reunion, a gift for Mama and Papa, a company treat.','<b>Christmas is the gift moment.</b> 13th month pay arrives by 24 December; posts 08 and 11 sell the ticket as the present.','<b>Paydays are the 15th and 30th.</b> Push posts land the day before or on payday.'],[]],
+ ['05','Spend a little on ads, track every peso',['<b>Boost the on-sale and payday posts</b> to people 35+ within 40 km of Cebu City who like Chicago, classic rock, 80s music, Air Supply, Peter Cetera. Promoters plan around 15 to 20 percent of the event budget for marketing.','<b>Every link carries <code>?src=fb</code></b> so the ticket page shows which posts sold seats. Add the Meta pixel to the ticket page before the on-sale to retarget visitors who did not buy.','<b>Weekly report to the Coliseum</b> every Monday: tickets sold, by section, by source.'],
+  [['Ticket Fairy: event marketing plan','https://www.ticketfairy.com/blog/5-steps-to-create-a-top-notch-event-marketing-plan']]],
+ ['06','Only real urgency',['<b>Say "sections are filling" only when they are.</b> The seat map shows real availability, and buyers check. Posts 26 and 34 wait on real numbers.','<b>Fans notice and remember.</b> Philippine concert pages get flooded with comments when demand is handled badly, and scalping complaints follow every hot show. The live QR on our ticket helps here.'],
+  [['Manila Bulletin: Louis Tomlinson PH fans','https://mb.com.ph/2022/6/5/fans-tell-events-promoter-of-one-directions-louis-tomlinson-concert-in-ph-release-more-tickets-change-venue-consider-day-2'],['Inquirer: Olivia Rodrigo ticket scalping','https://entertainment.inquirer.net/?p=576056']]],
+ ['07','Grow the Coliseum, not just one show',['<b>Memory posts</b> ("graduated here?") get comments and shares that ads cannot buy, and remind Cebu the arena is open again.','<b>Booking posts</b> catch schools before graduation season and companies before their 2027 kickoffs. Each one points to the date-check calendar on the site.','<b>After the show,</b> collect the crowd\'s photos and turn the page into the place to find the next event.'],[]],
+];
+$('#pbook').innerHTML=PB.map(([n,h,li,src])=>`<div class="pb"><h3 class="d"><small>${n}</small>${h}</h3><div><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>${src.length?`<p class="src">Sources: ${src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p>`:''}</div></div>`).join('');
+
+/* needs */
+const NG=[
+ ['Before anything is announced',['Producer\'s go-ahead to announce','Who produces the Cebu show: the Coliseum, or Ovation Productions (the Manila promoter)?','Official artist photo and tour clip (press kit)']],
+ ['Before tickets go on sale',['On-sale date and time','Ticket prices for each section','Floor layout from the producer','Payments live on the Coliseum\'s own GCash / Maya / card merchant account','Final tier names (Platinum, Gold, Silver, Lower Box, Upper Box are samples)']],
+ ['Before show week',['Show time and gate time','House rules: bags, food, cameras, ID','Group booking policy: minimum size, any discount, who handles it','Can we film the sound check and load-in for reels?','Music rights for using show audio in reels']],
+ ['Facts to double-check',['"Will You Still Love Me?" chart peak and year','"What Kind of Man Would I Be?" lead vocal credit, and whether it\'s in the Cebu set','Real ticket numbers before any "sections filling" or "last seats" post']],
+];
+const perNeed={};D.posts.forEach(p=>p.needs.forEach(n=>(perNeed[n]=perNeed[n]||[]).push(p.id)));
+$('#needs').innerHTML=NG.map(([h,L])=>`<div class="pb"><h3 class="d">${h}</h3><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')+
+ `<div class="pb"><h3 class="d">By post</h3><table class="t"><tr><th>Detail</th><th>Posts waiting</th></tr>${Object.entries(perNeed).map(([n,ids])=>`<tr><td>${esc(n)}</td><td>${ids.map(i=>`<a href="#" onclick="openP('${i}');return false">#${i}</a>`).join(' ')}</td></tr>`).join('')}</table></div>`;
+
+/* modal */
+const dlg=$('#dlg');
+window.zoom=src=>{$('#mb').innerHTML=`<img src="${src}" alt="" style="grid-column:1/-1;margin:auto">`;dlg.showModal()};
+window.openP=id=>{const p=ALL.find(x=>x.id===id);if(!p)return;const reel=p.t==='reel';
+ $('#mb').innerHTML=`<div><img src="${img(id,reel?'story':'feed')}" alt="">${reel?'':`<div class="tog"><button class="on" onclick="sw(this,'${id}','feed')">Feed 4:5</button><button onclick="sw(this,'${id}','story')">Story 9:16</button></div>`}</div>
+ <div><div class="meta"><span class="tag g">#${id}</span><span class="tag">${fmtD(p.date)} · ${fmtT(p.time)}</span><span class="tag">${p.fmt}</span><span class="tag">${PH[p.phase].name}</span></div><h4 class="d" style="font-size:32px;margin-bottom:12px">${esc(title(p))}</h4>
+ <div class="cap">${esc(p.cap)}</div>${reel?'':`<div class="acts"><button class="btn pri" onclick="cp('${id}',this)">Copy caption</button><a class="btn" href="${img(id)}" download>Feed image</a><a class="btn" href="${img(id,'story')}" download>Story image</a></div>`}
+ ${p.needs&&p.needs.length?`<div class="needs"><b>Confirm before posting</b><ul>${p.needs.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`:''}</div>`;dlg.showModal()};
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h))show(h);
+</script>
+</body>
+</html>
